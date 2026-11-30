@@ -1,0 +1,74 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package controlador;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import vista.VistaCap;
+import vista.VistaMenu;
+
+/**
+ *
+ * @author Lab2-450176
+ */
+public class ControladorMenu implements ActionListener{
+
+    VistaMenu vistaMenu = new VistaMenu();
+
+    public ControladorMenu() {
+        vistaMenu.addMenuListener(this);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String op = e.getActionCommand();
+        
+        switch(op){
+            case"CAPITULOS":
+                    abrirCapitulos();
+                    break;
+            case"RESUMEN":
+                
+                break;
+            case"EJERCICIOS":
+                    
+                    break;
+            case"CREDITOS":
+                    
+                    break;
+            case"SALIR":
+                    vistaMenu.dispose();
+                    break;
+        }
+    }
+    
+    public void inicioMenu(){
+        vistaMenu.setLocationRelativeTo(null);
+        vistaMenu.setVisible(true);
+    }
+    
+    public void abrirCapitulos(){
+        VistaCap vistaCap = new VistaCap();
+        ControladorCapitulos controladorCapitulos = new ControladorCapitulos(vistaMenu, vistaCap);
+        
+        vistaMenu.setVisible(false);
+        
+        vistaCap.setLocationRelativeTo(null);
+        vistaCap.setVisible(true);
+    }
+    
+    public void abrirResumen(){
+        
+    }
+    
+    public void abrirEjercicios(){
+        
+    }
+    
+    public void abrirCreditos(){
+        
+    }
+    
+}
