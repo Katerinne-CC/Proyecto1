@@ -10,7 +10,7 @@ import java.util.ArrayList;
  *
  * @author kathe
  */
-public class Capitulo {
+public class Capitulo implements Evaluable {
     private ArrayList<Pagina> pagina = new ArrayList<>();
     private int[] respuestasCorrectas = {0,1,2,0,2,2,0,1,0,2,0,0,1,2,0}; //posicion de la respuesta correcta de cada pregunta (0, 1 o 2)
     private int[][] historial = new int[3][15];
@@ -23,20 +23,53 @@ public class Capitulo {
         "\nUn lenguaje de programación es un conjunto de reglas, símbolos y sintaxis que permite escribir instrucciones para que una computadora ejecute tareas." + "\nSirve como un tipo de puente entre la lógica humana y el código máquina que entiende el hardware. Algunos lenguajes de programación más populares son: Java, Python, JavaScript y C++"));
         pagina.add(new CapituloTeoria("Capítulo 1: Algoritmos", 2,"Un algoritmo es una secuencia finita, ordenada y precisa de pasos lógicos diseñados para resolver un problema específico, para que un algoritmo sea efectivo y robusto.\n" + "Los fundamentos principales de estos son Finitud, Orden, Precisión, Efectividad, Verificabilidad."));
         pagina.add(new CapituloTeoria("Capítulo 1: Clases y Objetos", 3,"Las clases son datos definidos por el programador, son plantillas abstractas que describen atributos y métodos, también estas NO ocupan memoria.\n" + "Mientras tanto los objetos son una instancia creada a partir del molde. Poseen vida propia y datos específicos y estos SÍ ocupan espacio en la memoria."));
-        pagina.add(new CapituloTeoria("Capítulo 1: Pseudocódigo", 4,"El pseudocódigo es una forma de escribir algoritmos usando lenguaje natural, sin preocuparse por la sintaxis estricta de un lenguaje de programación. Es el puente perfecto entre la idea y el código final.\n"));
-        pagina.add(new CapituloTeoria("Capítulo 1: Programación Orientada a Objetos [POO]", 5,"Es un paradigma de programación que organiza el software en objetos, los cuales combinan atributos y métodos en una misma unidad."));
-        pagina.add(new CapituloTeoria("Capítulo 1: Datos importantes de la programación", 6,"Existen 5 tipos de datos dentro de la Programación: " + "\nString: Se utiliza para caracteres más largos"
+        pagina.add(new CapituloEjemplo("Capítulo 1: Ejemplo de Clases y Objetos", 4,
+                "Perro es la clase (el molde) con un atributo y un método. miPerro es un objeto creado con new a partir de esa clase; al llamar ladrar() se imprime \"Toby dice guau\".",
+                "public class Perro {\n"
+                + "    private String nombre;\n\n"
+                + "    public Perro(String nombre) {\n"
+                + "        this.nombre = nombre;\n"
+                + "    }\n\n"
+                + "    public void ladrar() {\n"
+                + "        System.out.println(nombre + \" dice guau\");\n"
+                + "    }\n"
+                + "}\n\n"
+                + "Perro miPerro = new Perro(\"Toby\");\n"
+                + "miPerro.ladrar();"));
+        pagina.add(new CapituloTeoria("Capítulo 1: Pseudocódigo", 5,"El pseudocódigo es una forma de escribir algoritmos usando lenguaje natural, sin preocuparse por la sintaxis estricta de un lenguaje de programación. Es el puente perfecto entre la idea y el código final.\n"));
+        pagina.add(new CapituloTeoria("Capítulo 1: Programación Orientada a Objetos [POO]", 6,"Es un paradigma de programación que organiza el software en objetos, los cuales combinan atributos y métodos en una misma unidad."));
+        pagina.add(new CapituloTeoria("Capítulo 1: Datos importantes de la programación", 7,"Existen 5 tipos de datos dentro de la Programación: " + "\nString: Se utiliza para caracteres más largos"
         + "\nInt: Se utiliza para números enteros sin decimales" + "\nBoolean: Se utiliza para las situaciones de Verdadero o Falso" + "\nDouble: Se utiliza para números con decimales" + "\nChar: Es utilizado para un solo valor letra o símbolo"));
-        pagina.add(new CapituloTeoria("Capítulo 2: Arreglos Unidimensionales", 7,"Un arreglo es una estructura que guarda muchos valores del mismo tipo en una sola variable." + "\nLos valores quedan en posiciones consecutivas de memoria y cada uno se identifica con un número llamado índice."));
-        pagina.add(new CapituloTeoria("Capítulo 2: Arreglo de Objetos", 8,"Un arreglo de objetos es una estructura de tamaño fijo que agrupa referencias del mismo tipo de clase." + "\nCada posición se identifica por un índice y puede apuntar a un objeto compatible o contener null."));
-        pagina.add(new CapituloTeoria("Capítulo 2: ¿Cómo diferenciar a ambos tipos de arreglos?", 9,"Los arreglos de tipo primitivo contienen directamente el valor en sus casillas.\n" +"Mientras que los arreglos de tipo objeto contienen en sus casillas una referencia al objeto."));
-        pagina.add(new CapituloTeoria("Capítulo 2: Arreglo Bidimensional", 10,"Es una estructura de datos organizada como una tabla con filas y columnas, donde cada elemento se identifica mediante dos índices."));
-        pagina.add(new CapituloTeoria("Capítulo 2: ArrayList", 11,"Se trata de una estructura dinámica, flexible y muy práctica para almacenar y manipular datos."));
-        pagina.add(new CapituloTeoria("Capítulo 2: Métodos del ArrayList", 12,"Algunos métodos del ArrayList son:\n" + "\nadd(): Añade un elemento al final de la lista.\n" + "\nget(): Devuelve el elemento en la posición indicada (empieza en 0).\n" + "\nremove(): Permite eliminar por índice o por valor.\n" + "\nsize(): Devuelve el número de elementos almacenados.\n" +"\nset(): Reemplaza el valor de una posición concreta."));
-        pagina.add(new CapituloTeoria("Capítulo 2: Clases de Herencia", 13,"Dentro de la programación orientada a objetos (POO), la expresión clases de herencia suele referirse tanto a los roles de las clases que participan como a los tipos de herencia."));
-        pagina.add(new CapituloTeoria("Capítulo 2: Clases Padre e Hijas", 14,"Las clases de herencia se dividen en dos partes:\n" + "\nLa clase Padre es la clase general que aporta atributos y métodos comunes. Mientras que la clase hija es la clase específica que hereda de la clase padre y puede añadir o modificar comportamientos."));
-        pagina.add(new CapituloTeoria("Capítulo 2: Clases Abstractas", 15,"Las clases abstractas pertenecen también a las clases de Herencia, estas sirven como una plantilla base y no pueden instanciarse directamente; suelen definir métodos que las subclases deben implementar."));
-        pagina.add(new CapituloTeoria("Capítulo 2: Polimorfismo", 16,"El polimorfismo dentro de la programación permite que objetos de distintas subclases ejecuten respuestas distintas ante la llamada de un mismo método."));
+        pagina.add(new CapituloEjemplo("Capítulo 1: Ejemplo de Tipos de Datos", 8,
+                "Cada variable usa el tipo de dato adecuado: texto en String, número entero en int, número con decimales en double, verdadero o falso en boolean y un solo carácter en char (entre comillas simples).",
+                "String nombre = \"Ana\";\n"
+                + "int edad = 15;\n"
+                + "double estatura = 1.62;\n"
+                + "boolean esEstudiante = true;\n"
+                + "char inicial = 'A';"));
+        pagina.add(new CapituloTeoria("Capítulo 2: Arreglos Unidimensionales", 9,"Un arreglo es una estructura que guarda muchos valores del mismo tipo en una sola variable." + "\nLos valores quedan en posiciones consecutivas de memoria y cada uno se identifica con un número llamado índice."));
+        pagina.add(new CapituloEjemplo("Capítulo 2: Ejemplo de Arreglo Unidimensional", 10,
+                "El arreglo guarda 3 notas. El for recorre cada índice desde 0 hasta notas.length - 1 e imprime el valor guardado en cada posición.",
+                "int[] notas = {80, 95, 70};\n\n"
+                + "for (int i = 0; i < notas.length; i++) {\n"
+                + "    System.out.println(\"Nota \" + i + \": \" + notas[i]);\n"
+                + "}"));
+        pagina.add(new CapituloTeoria("Capítulo 2: Arreglo de Objetos", 11,"Un arreglo de objetos es una estructura de tamaño fijo que agrupa referencias del mismo tipo de clase." + "\nCada posición se identifica por un índice y puede apuntar a un objeto compatible o contener null."));
+        pagina.add(new CapituloTeoria("Capítulo 2: ¿Cómo diferenciar a ambos tipos de arreglos?", 12,"Los arreglos de tipo primitivo contienen directamente el valor en sus casillas.\n" +"Mientras que los arreglos de tipo objeto contienen en sus casillas una referencia al objeto."));
+        pagina.add(new CapituloTeoria("Capítulo 2: Arreglo Bidimensional", 13,"Es una estructura de datos organizada como una tabla con filas y columnas, donde cada elemento se identifica mediante dos índices."));
+        pagina.add(new CapituloTeoria("Capítulo 2: ArrayList", 14,"Se trata de una estructura dinámica, flexible y muy práctica para almacenar y manipular datos."));
+        pagina.add(new CapituloTeoria("Capítulo 2: Métodos del ArrayList", 15,"Algunos métodos del ArrayList son:\n" + "\nadd(): Añade un elemento al final de la lista.\n" + "\nget(): Devuelve el elemento en la posición indicada (empieza en 0).\n" + "\nremove(): Permite eliminar por índice o por valor.\n" + "\nsize(): Devuelve el número de elementos almacenados.\n" +"\nset(): Reemplaza el valor de una posición concreta."));
+        pagina.add(new CapituloEjemplo("Capítulo 2: Ejemplo de ArrayList", 16,
+                "Se agregan dos frutas con add(), se elimina la de la posición 0 con remove() y size() imprime 1, porque solo queda \"Pera\".",
+                "ArrayList<String> frutas = new ArrayList<>();\n"
+                + "frutas.add(\"Manzana\");\n"
+                + "frutas.add(\"Pera\");\n"
+                + "frutas.remove(0);\n"
+                + "System.out.println(frutas.size());"));
+        pagina.add(new CapituloTeoria("Capítulo 2: Clases de Herencia", 17,"Dentro de la programación orientada a objetos (POO), la expresión clases de herencia suele referirse tanto a los roles de las clases que participan como a los tipos de herencia."));
+        pagina.add(new CapituloTeoria("Capítulo 2: Clases Padre e Hijas", 18,"Las clases de herencia se dividen en dos partes:\n" + "\nLa clase Padre es la clase general que aporta atributos y métodos comunes. Mientras que la clase hija es la clase específica que hereda de la clase padre y puede añadir o modificar comportamientos."));
+        pagina.add(new CapituloTeoria("Capítulo 2: Clases Abstractas", 19,"Las clases abstractas pertenecen también a las clases de Herencia, estas sirven como una plantilla base y no pueden instanciarse directamente; suelen definir métodos que las subclases deben implementar."));
+        pagina.add(new CapituloTeoria("Capítulo 2: Polimorfismo", 20,"El polimorfismo dentro de la programación permite que objetos de distintas subclases ejecuten respuestas distintas ante la llamada de un mismo método."));
 
 
         preguntas[0][0] = new Preguntas("¿Qué es el pseudocódigo?",new String[]{"Una forma de escribir algoritmos","Un lenguaje de Java","Un método"},
@@ -94,6 +127,7 @@ public class Capitulo {
     }
 
     //guarda la respuesta de una pregunta y devuelve si fue correcta
+    @Override
     public boolean responderPregunta(int numero, int opcion) {
         //selección ausente
         if (opcion < 0 || opcion > 2) {
@@ -135,6 +169,7 @@ public class Capitulo {
         return total;
     }
 
+    @Override
     public int contarAciertos() {
         int aciertos = 0;
         for (int i = 0; i < respuestasActuales.length; i++) {
@@ -145,10 +180,12 @@ public class Capitulo {
         return aciertos;
     }
 
+    @Override
     public int contarErrores() {
         return contarRespondidas() - contarAciertos();
     }
 
+    @Override
     public double calcularPorcentaje() {
         return contarAciertos() * 100.0 / respuestasActuales.length;
     }

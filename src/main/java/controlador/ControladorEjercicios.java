@@ -7,6 +7,7 @@ package controlador;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import modelo.Capitulo;
+import modelo.Evaluable;
 import modelo.Preguntas;
 import vista.VistaEjercicios;
 import vista.VistaMenu;
@@ -18,12 +19,14 @@ import vista.VistaMenu;
 public class ControladorEjercicios implements ActionListener{
 
     private Capitulo capitulo;
+    private Evaluable evaluable; //el mismo capitulo, usado solo para evaluar y calcular resultados
     private VistaMenu vistaMenu;
     private VistaEjercicios vistaEjercicios;
     private int preguntaActual = 0;
 
     public ControladorEjercicios(Capitulo capitulo, VistaMenu vistaMenu, VistaEjercicios vistaEjercicios) {
         this.capitulo = capitulo;
+        this.evaluable = capitulo;
         this.vistaMenu = vistaMenu;
         this.vistaEjercicios = vistaEjercicios;
 
@@ -90,7 +93,7 @@ public class ControladorEjercicios implements ActionListener{
         int opcion = vistaEjercicios.obtenerOpcionSeleccionada();
 
         try {
-            capitulo.responderPregunta(preguntaActual, opcion);
+            evaluable.responderPregunta(preguntaActual, opcion);
         } catch (IllegalArgumentException | IllegalStateException ex) {
             vistaEjercicios.mostrarRetroalimentacion(ex.getMessage());
             return;
@@ -109,9 +112,9 @@ public class ControladorEjercicios implements ActionListener{
     public void mostrarResultados() {
         String texto = "Resultados del intento " + capitulo.getIntentos() + " de 3\n\n"
                 + "Total respondido: " + capitulo.contarRespondidas() + "\n"
-                + "Aciertos: " + capitulo.contarAciertos() + "\n"
-                + "Errores: " + capitulo.contarErrores() + "\n"
-                + "Porcentaje: " + String.format("%.2f", capitulo.calcularPorcentaje()) + "%\n\n"
+                + "Aciertos: " + evaluable.contarAciertos() + "\n"
+                + "Errores: " + evaluable.contarErrores() + "\n"
+                + "Porcentaje: " + String.format("%.2f", evaluable.calcularPorcentaje()) + "%\n\n"
                 + capitulo.mostrarHistorial();
 
         vistaEjercicios.mostrarResultados(texto);

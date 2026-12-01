@@ -7,6 +7,7 @@ package controlador;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import modelo.Capitulo;
+import modelo.Pagina;
 import vista.VistaCap;
 import vista.VistaMenu;
 
@@ -52,7 +53,10 @@ public class ControladorCapitulos implements ActionListener{
     }
     
     public void mostrarPagina(){
-        vistaCap.mostrarTexto(capitulo.obtenerPagina(paginaActual).mostrarContenido());
+        //polimorfismo: la referencia es de tipo Pagina, pero cada objeto (CapituloTeoria o CapituloEjemplo)
+        //muestra su contenido de forma distinta
+        Pagina pagina = capitulo.obtenerPagina(paginaActual);
+        vistaCap.mostrarTexto(pagina.mostrarContenido());
         vistaCap.habilitarBotones(paginaActual > 0, paginaActual < capitulo.cantidadPaginas()-1);
         
     }
