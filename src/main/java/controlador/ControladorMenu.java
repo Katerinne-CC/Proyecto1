@@ -7,6 +7,7 @@ package controlador;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import vista.VistaCap;
+import vista.VistaCreditos;
 import vista.VistaMenu;
 import vista.VistaResumen;
 
@@ -37,7 +38,7 @@ public class ControladorMenu implements ActionListener{
                     
                     break;
             case"CREDITOS":
-                    
+                    abrirCreditos();
                     break;
             case"SALIR":
                     vistaMenu.dispose();
@@ -76,7 +77,13 @@ public class ControladorMenu implements ActionListener{
     }
     
     public void abrirCreditos(){
-        
+        VistaCreditos vistaCreditos = new VistaCreditos();
+        ControladorCreditos controladorCreditos = new ControladorCreditos(vistaMenu, vistaCreditos);
+
+        vistaMenu.setVisible(false);
+
+        vistaCreditos.setLocationRelativeTo(null);
+        vistaCreditos.setVisible(true);
     }
     
 }

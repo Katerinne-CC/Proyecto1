@@ -4,6 +4,8 @@
  */
 package vista;
 
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author kathe
@@ -17,8 +19,11 @@ public class VistaCreditos extends javax.swing.JFrame {
     public VistaCreditos() {
         initComponents();
     }
-    
-    
+
+    public void addButtonListener(ActionListener listener) {
+        btnVolverMenu.setActionCommand("VOLVERMENU");
+        btnVolverMenu.addActionListener(listener);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -155,6 +160,6 @@ public class VistaCreditos extends javax.swing.JFrame {
     private javax.swing.JLabel lblNombre6;
     private javax.swing.JLabel lblTitulo1;
     private javax.swing.JLabel lblTitulo2;
-    private javax.swing.JLabel lblTitulo3;
+    private javax.swing.JLabel lblTitulo3;                                                                                                                                                                                                                                  
     // End of variables declaration//GEN-END:variables
 }
