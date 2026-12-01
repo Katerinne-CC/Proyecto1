@@ -19,9 +19,9 @@ import vista.VistaResumen;
  */
 public class ControladorMenu implements ActionListener{
 
-    VistaMenu vistaMenu = new VistaMenu();
+    private VistaMenu vistaMenu = new VistaMenu();
     //se crea una sola vez para que los intentos se mantengan aunque se cierre la ventana de ejercicios
-    Capitulo capituloEjercicios = new Capitulo();
+    private Capitulo capituloEjercicios = new Capitulo();
 
     public ControladorMenu() {
         vistaMenu.addMenuListener(this);

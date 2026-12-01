@@ -42,7 +42,7 @@ public class VistaMenu extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         lblTitulo = new javax.swing.JLabel();
         lblTitulo1 = new javax.swing.JLabel();
-        lblNombre2 = new javax.swing.JLabel();
+        lblTextoProposito = new javax.swing.JLabel();
         btnCapitulos = new javax.swing.JButton();
         btnResumen = new javax.swing.JButton();
         btnEjercicios = new javax.swing.JButton();
@@ -61,42 +61,47 @@ public class VistaMenu extends javax.swing.JFrame {
         lblTitulo1.setBackground(new java.awt.Color(102, 153, 0));
         lblTitulo1.setFont(new java.awt.Font("Leelawadee UI", 1, 20)); // NOI18N
         lblTitulo1.setForeground(new java.awt.Color(102, 51, 0));
-        lblTitulo1.setText("Proposito:");
+        lblTitulo1.setText("Propósito:");
         jPanel1.add(lblTitulo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 190, -1, -1));
 
-        lblNombre2.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
-        lblNombre2.setForeground(new java.awt.Color(204, 102, 0));
-        lblNombre2.setText("Katerinne Campos Campos");
-        lblNombre2.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-        jPanel1.add(lblNombre2, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 220, 230, 30));
+        lblTextoProposito.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
+        lblTextoProposito.setForeground(new java.awt.Color(204, 102, 0));
+        lblTextoProposito.setText("<html>Este libro interactivo te ayuda a aprender los fundamentos de la programación en Java: algoritmos, clases y objetos, arreglos, ArrayList y herencia, con teoría, ejemplos y ejercicios con retroalimentación.</html>");
+        lblTextoProposito.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jPanel1.add(lblTextoProposito, new org.netbeans.lib.awtextra.AbsoluteConstraints(315, 225, 260, 240));
 
         btnCapitulos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/02_capitulos.png"))); // NOI18N
         btnCapitulos.setBorderPainted(false);
         btnCapitulos.setContentAreaFilled(false);
+        btnCapitulos.setFocusPainted(false);
         btnCapitulos.addActionListener(this::btnCapitulosActionPerformed);
         jPanel1.add(btnCapitulos, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 240, 180, 60));
 
         btnResumen.setIcon(new javax.swing.ImageIcon(getClass().getResource("/01_resumen.png"))); // NOI18N
         btnResumen.setBorderPainted(false);
         btnResumen.setContentAreaFilled(false);
+        btnResumen.setFocusPainted(false);
         btnResumen.addActionListener(this::btnResumenActionPerformed);
         jPanel1.add(btnResumen, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 320, 180, 60));
 
         btnEjercicios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Boton_ejercicios.png"))); // NOI18N
         btnEjercicios.setBorderPainted(false);
         btnEjercicios.setContentAreaFilled(false);
+        btnEjercicios.setFocusPainted(false);
         btnEjercicios.addActionListener(this::btnEjerciciosActionPerformed);
         jPanel1.add(btnEjercicios, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 240, -1, 60));
 
         btnCreditos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/03_creditos.png"))); // NOI18N
         btnCreditos.setBorderPainted(false);
         btnCreditos.setContentAreaFilled(false);
+        btnCreditos.setFocusPainted(false);
         btnCreditos.addActionListener(this::btnCreditosActionPerformed);
         jPanel1.add(btnCreditos, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 320, 210, 60));
 
         btnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/04_salir.png"))); // NOI18N
         btnSalir.setBorderPainted(false);
         btnSalir.setContentAreaFilled(false);
+        btnSalir.setFocusPainted(false);
         btnSalir.addActionListener(this::btnSalirActionPerformed);
         jPanel1.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 490, 200, 60));
 
@@ -149,7 +154,7 @@ public class VistaMenu extends javax.swing.JFrame {
     private javax.swing.JButton btnSalir;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblFondo;
-    private javax.swing.JLabel lblNombre2;
+    private javax.swing.JLabel lblTextoProposito;
     private javax.swing.JLabel lblProposito;
     private javax.swing.JLabel lblTitulo;
     private javax.swing.JLabel lblTitulo1;

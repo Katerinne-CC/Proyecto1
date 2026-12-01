@@ -1,6 +1,5 @@
 main\Principal.class
 controlador\ControladorMenu.class
-controlador\ControladorPreguntas.class
 controlador\ControladorCapitulos.class
 vista\VistaCreditos.class
 vista\VistaMenu.class
