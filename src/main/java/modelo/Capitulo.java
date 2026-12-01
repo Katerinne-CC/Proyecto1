@@ -16,6 +16,7 @@ public class Capitulo {
     private int[][] historial = new int[3][15];
     private Preguntas[][] preguntas = new Preguntas[1][15];
     private int intentos = 0;
+    private int[] respuestasActuales = new int[15]; //respuestas del intento en curso (-1 = sin responder)
 
     public Capitulo() {
         pagina.add(new CapituloTeoria("Capítulo 1: La programación y sus lenguajes", 1,"La programación es el proceso de diseñar, escribir, probar y mantener instrucciones ordenadas para que una computadora u otro dispositivo ejecute tareas específicas y resuelva problemas.\n" +
@@ -38,23 +39,131 @@ public class Capitulo {
         pagina.add(new CapituloTeoria("Capítulo 2: Polimorfismo", 16,"El polimorfismo dentro de la programación permite que objetos de distintas subclases ejecuten respuestas distintas ante la llamada de un mismo método."));
 
 
-        preguntas[0][0] = new Preguntas("¿Qué es el pseudocódigo?",new String[]{"Una forma de escribir algoritmos","Un lenguaje de Java","Un método"});
-        preguntas[0][1] = new Preguntas("¿Cuál de las siguientes opciones es un lenguaje de programación?",new String[]{"Https","Java","Cisco"});
-        preguntas[0][2] = new Preguntas("¿Cuál es una característica esencial de los algoritmos?",new String[]{"Extensos y Desordenados","Caóticos y Efectivos","Finitos y Ordenados"});
-        preguntas[0][3] = new Preguntas("¿Las clases son plantillas encargadas de describir qué?",new String[]{"Atributos y métodos","Otros lenguajes de programación","Paneles"});
-        preguntas[0][4] = new Preguntas("¿Qué diferencia a un objeto de una clase?",new String[]{"Son definidos por el programador","Son plantillas abstractas","Ocupan espacio en la memoria"});
-        preguntas[0][5] = new Preguntas("¿Cuáles son dos datos de la programación?",new String[]{"Fleet y Soak","Thread y Numb","Boolean y Double"});
-        preguntas[0][6] = new Preguntas("¿Qué significan las siglas POO?",new String[]{"Programación Orientada a Objetos","Paseo por la Ópera Otoñal","Piensa, Organiza y Observa"});
+        preguntas[0][0] = new Preguntas("¿Qué es el pseudocódigo?",new String[]{"Una forma de escribir algoritmos","Un lenguaje de Java","Un método"},
+                "El pseudocódigo describe los pasos de un algoritmo con lenguaje natural, sin la sintaxis estricta de un lenguaje de programación.");
+        preguntas[0][1] = new Preguntas("¿Cuál de las siguientes opciones es un lenguaje de programación?",new String[]{"Https","Java","Cisco"},
+                "Java es un lenguaje de programación. Https es un protocolo de internet y Cisco es una empresa de redes.");
+        preguntas[0][2] = new Preguntas("¿Cuál es una característica esencial de los algoritmos?",new String[]{"Extensos y Desordenados","Caóticos y Efectivos","Finitos y Ordenados"},
+                "Un algoritmo debe ser finito (termina) y ordenado (sus pasos siguen una secuencia).");
+        preguntas[0][3] = new Preguntas("¿Las clases son plantillas encargadas de describir qué?",new String[]{"Atributos y métodos","Otros lenguajes de programación","Paneles"},
+                "Una clase es una plantilla que describe los atributos (datos) y los métodos (acciones) de sus objetos.");
+        preguntas[0][4] = new Preguntas("¿Qué diferencia a un objeto de una clase?",new String[]{"Son definidos por el programador","Son plantillas abstractas","Ocupan espacio en la memoria"},
+                "La clase es solo el molde y no ocupa memoria; el objeto es una instancia creada a partir de ella y sí ocupa espacio en memoria.");
+        preguntas[0][5] = new Preguntas("¿Cuáles son dos datos de la programación?",new String[]{"Fleet y Soak","Thread y Numb","Boolean y Double"},
+                "Boolean guarda verdadero o falso y Double guarda números con decimales.");
+        preguntas[0][6] = new Preguntas("¿Qué significan las siglas POO?",new String[]{"Programación Orientada a Objetos","Paseo por la Ópera Otoñal","Piensa, Organiza y Observa"},
+                "POO significa Programación Orientada a Objetos: organiza el software en objetos con atributos y métodos.");
 
-        preguntas[0][7] = new Preguntas("¿Qué es un arreglo primitivo?",new String[]{"Un tipo de dato","Una estructura que guarda muchos valores","Una forma de organizar el código"});
-        preguntas[0][8] = new Preguntas("¿Cómo se le llama a los valores dentro de un arreglo?",new String[]{"Índice","Menú","Lista"});
-        preguntas[0][9] = new Preguntas("¿Qué diferencia un arreglo de objetos con uno primitivo?",new String[]{"Es unidimensional","Su índice queda en posiciones consecutivas","Agrupa referencias al tipo de clase"});
-        preguntas[0][10] = new Preguntas("¿Cómo se organizan los arreglos bidimensionales?",new String[]{"Con filas y columnas","Como una lista de compras","No tienen organización"});
-        preguntas[0][11] = new Preguntas("¿Qué es el ArrayList?",new String[]{"Una estructura dinámica","Un método de inicio","Herencia del Scanner"});
-        preguntas[0][12] = new Preguntas("¿Cuál es un método de ArrayList?",new String[]{"Start","Remove","System.Exit"});
-        preguntas[0][13] = new Preguntas("¿Para qué se utiliza la clase abstracta?",new String[]{"Para organizar los atributos","Para generar índices más fácilmente","Actúa como plantilla base"});
-        preguntas[0][14] = new Preguntas("¿Qué es el polimorfismo en la programación?",new String[]{"Una forma de llamar varios objetos de distintas clases","Una forma de llamar a varios métodos","Una forma de vincular clases"});
+        preguntas[0][7] = new Preguntas("¿Qué es un arreglo primitivo?",new String[]{"Un tipo de dato","Una estructura que guarda muchos valores","Una forma de organizar el código"},
+                "Un arreglo es una estructura que guarda muchos valores del mismo tipo en una sola variable.");
+        preguntas[0][8] = new Preguntas("¿Cómo se le llama a los valores dentro de un arreglo?",new String[]{"Índice","Menú","Lista"},
+                "Cada posición de un arreglo se identifica con un número llamado índice, que empieza en 0.");
+        preguntas[0][9] = new Preguntas("¿Qué diferencia un arreglo de objetos con uno primitivo?",new String[]{"Es unidimensional","Su índice queda en posiciones consecutivas","Agrupa referencias al tipo de clase"},
+                "Un arreglo primitivo guarda el valor directamente; un arreglo de objetos guarda referencias a objetos de una clase.");
+        preguntas[0][10] = new Preguntas("¿Cómo se organizan los arreglos bidimensionales?",new String[]{"Con filas y columnas","Como una lista de compras","No tienen organización"},
+                "Un arreglo bidimensional se organiza como una tabla de filas y columnas, y cada elemento usa dos índices.");
+        preguntas[0][11] = new Preguntas("¿Qué es el ArrayList?",new String[]{"Una estructura dinámica","Un método de inicio","Herencia del Scanner"},
+                "El ArrayList es una estructura dinámica: su tamaño crece o disminuye cuando agregas o eliminas elementos.");
+        preguntas[0][12] = new Preguntas("¿Cuál es un método de ArrayList?",new String[]{"Start","Remove","System.Exit"},
+                "remove() es un método de ArrayList que elimina un elemento por su índice o por su valor.");
+        preguntas[0][13] = new Preguntas("¿Para qué se utiliza la clase abstracta?",new String[]{"Para organizar los atributos","Para generar índices más fácilmente","Actúa como plantilla base"},
+                "Una clase abstracta es una plantilla base: no se puede instanciar y define métodos que las subclases deben implementar.");
+        preguntas[0][14] = new Preguntas("¿Qué es el polimorfismo en la programación?",new String[]{"Una forma de llamar varios objetos de distintas clases","Una forma de llamar a varios métodos","Una forma de vincular clases"},
+                "El polimorfismo permite que objetos de distintas clases respondan de forma diferente al llamar al mismo método.");
 
+        limpiarRespuestas();
+    }
+
+    //pone todas las respuestas del intento en -1 (sin responder)
+    private void limpiarRespuestas() {
+        for (int i = 0; i < respuestasActuales.length; i++) {
+            respuestasActuales[i] = -1;
+        }
+    }
+
+    public int cantidadPreguntas() {
+        return preguntas[0].length;
+    }
+
+    public boolean estaRespondida(int numero) {
+        return respuestasActuales[numero] != -1;
+    }
+
+    public int obtenerRespuestaActual(int numero) {
+        return respuestasActuales[numero];
+    }
+
+    //guarda la respuesta de una pregunta y devuelve si fue correcta
+    public boolean responderPregunta(int numero, int opcion) {
+        //selección ausente
+        if (opcion < 0 || opcion > 2) {
+            throw new IllegalArgumentException("Debes seleccionar una opción antes de responder.");
+        }
+
+        //evita que una pregunta se cuente dos veces
+        if (estaRespondida(numero)) {
+            throw new IllegalStateException("Esta pregunta ya fue respondida.");
+        }
+
+        respuestasActuales[numero] = opcion;
+        return opcion == respuestasCorrectas[numero];
+    }
+
+    //texto de retroalimentación de una pregunta ya respondida
+    public String obtenerRetroalimentacion(int numero) {
+        Preguntas pregunta = preguntas[0][numero];
+
+        if (respuestasActuales[numero] == respuestasCorrectas[numero]) {
+            return "¡Correcto! " + pregunta.getExplicacion();
+        } else {
+            String correcta = pregunta.getOpciones()[respuestasCorrectas[numero]];
+            return "Incorrecto. La respuesta correcta es: " + correcta + ". " + pregunta.getExplicacion();
+        }
+    }
+
+    public boolean todasRespondidas() {
+        return contarRespondidas() == respuestasActuales.length;
+    }
+
+    public int contarRespondidas() {
+        int total = 0;
+        for (int i = 0; i < respuestasActuales.length; i++) {
+            if (respuestasActuales[i] != -1) {
+                total++;
+            }
+        }
+        return total;
+    }
+
+    public int contarAciertos() {
+        int aciertos = 0;
+        for (int i = 0; i < respuestasActuales.length; i++) {
+            if (respuestasActuales[i] == respuestasCorrectas[i]) {
+                aciertos++;
+            }
+        }
+        return aciertos;
+    }
+
+    public int contarErrores() {
+        return contarRespondidas() - contarAciertos();
+    }
+
+    public double calcularPorcentaje() {
+        return contarAciertos() * 100.0 / respuestasActuales.length;
+    }
+
+    //guarda el intento terminado en el historial
+    public void terminarIntento() {
+        registrarRespuesta(respuestasActuales);
+    }
+
+    //empieza un intento nuevo, si todavía quedan intentos
+    public void nuevoIntento() {
+        if (intentos >= 3) {
+            throw new IllegalStateException("Ya se hicieron los tres intentos.");
+        }
+        limpiarRespuestas();
     }
 
     public int cantidadPaginas(){

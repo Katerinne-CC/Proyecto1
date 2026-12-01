@@ -11,10 +11,12 @@ package modelo;
 public class Preguntas {
     private String texto;
     private String[] opciones;
+    private String explicacion;
 
-    public Preguntas (String texto, String[] opciones) {
+    public Preguntas (String texto, String[] opciones, String explicacion) {
         this.texto = texto;
         this.opciones = opciones;
+        this.explicacion = explicacion;
     }
 
     public String getTexto() {
@@ -23,5 +25,9 @@ public class Preguntas {
 
     public String[] getOpciones() {
         return opciones;
+    }
+
+    public String getExplicacion() {
+        return explicacion;
     }
 }

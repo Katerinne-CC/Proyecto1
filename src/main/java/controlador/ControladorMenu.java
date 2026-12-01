@@ -6,8 +6,10 @@ package controlador;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import modelo.Capitulo;
 import vista.VistaCap;
 import vista.VistaCreditos;
+import vista.VistaEjercicios;
 import vista.VistaMenu;
 import vista.VistaResumen;
 
@@ -18,6 +20,8 @@ import vista.VistaResumen;
 public class ControladorMenu implements ActionListener{
 
     VistaMenu vistaMenu = new VistaMenu();
+    //se crea una sola vez para que los intentos se mantengan aunque se cierre la ventana de ejercicios
+    Capitulo capituloEjercicios = new Capitulo();
 
     public ControladorMenu() {
         vistaMenu.addMenuListener(this);
@@ -35,7 +39,7 @@ public class ControladorMenu implements ActionListener{
                 abrirResumen();
                 break;
             case"EJERCICIOS":
-                    
+                    abrirEjercicios();
                     break;
             case"CREDITOS":
                     abrirCreditos();
@@ -73,7 +77,13 @@ public class ControladorMenu implements ActionListener{
     }
     
     public void abrirEjercicios(){
-        
+        VistaEjercicios vistaEjercicios = new VistaEjercicios();
+        ControladorEjercicios controladorEjercicios = new ControladorEjercicios(capituloEjercicios, vistaMenu, vistaEjercicios);
+
+        vistaMenu.setVisible(false);
+
+        vistaEjercicios.setLocationRelativeTo(null);
+        vistaEjercicios.setVisible(true);
     }
     
     public void abrirCreditos(){

@@ -4,6 +4,8 @@
  */
 package vista;
 
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author kathe
@@ -15,6 +17,91 @@ public class VistaEjercicios extends javax.swing.JFrame {
      */
     public VistaEjercicios() {
         initComponents();
+        btnNuevoIntento.setVisible(false);
+    }
+
+    public void addButtonListener(ActionListener listener) {
+        lblIzquierda.setActionCommand("IZQUIERDA");
+        lblDerecha.setActionCommand("DERECHA");
+        btnVolverMenu.setActionCommand("VOLVERMENU");
+        btnResponder.setActionCommand("RESPONDER");
+        btnNuevoIntento.setActionCommand("NUEVOINTENTO");
+
+        lblIzquierda.addActionListener(listener);
+        lblDerecha.addActionListener(listener);
+        btnVolverMenu.addActionListener(listener);
+        btnResponder.addActionListener(listener);
+        btnNuevoIntento.addActionListener(listener);
+    }
+
+    public void mostrarPregunta(String texto, String[] opciones) {
+        txtContenido.setText(texto);
+        rbtnOpcion1.setText(opciones[0]);
+        rbtnOpcion2.setText(opciones[1]);
+        rbtnOpcion3.setText(opciones[2]);
+    }
+
+    //devuelve 0, 1 o 2 segun la opcion marcada, o -1 si no hay ninguna
+    public int obtenerOpcionSeleccionada() {
+        if (rbtnOpcion1.isSelected()) {
+            return 0;
+        } else if (rbtnOpcion2.isSelected()) {
+            return 1;
+        } else if (rbtnOpcion3.isSelected()) {
+            return 2;
+        }
+        return -1;
+    }
+
+    //marca la opcion que el usuario ya habia respondido
+    public void marcarOpcion(int opcion) {
+        if (opcion == 0) {
+            rbtnOpcion1.setSelected(true);
+        } else if (opcion == 1) {
+            rbtnOpcion2.setSelected(true);
+        } else if (opcion == 2) {
+            rbtnOpcion3.setSelected(true);
+        }
+    }
+
+    public void limpiarSeleccion() {
+        grupoOpciones.clearSelection();
+    }
+
+    public void habilitarOpciones(boolean habilitar) {
+        rbtnOpcion1.setEnabled(habilitar);
+        rbtnOpcion2.setEnabled(habilitar);
+        rbtnOpcion3.setEnabled(habilitar);
+        btnResponder.setEnabled(habilitar);
+    }
+
+    public void mostrarRetroalimentacion(String texto) {
+        //el html permite que el texto largo baje de linea dentro de la etiqueta
+        lblRetroalimentacion.setText("<html>" + texto + "</html>");
+    }
+
+    public void habilitarBotones(boolean izquierda, boolean derecha) {
+        lblIzquierda.setEnabled(izquierda);
+        lblDerecha.setEnabled(derecha);
+    }
+
+    //oculta las opciones y muestra el resumen del intento
+    public void mostrarResultados(String texto) {
+        txtContenido.setText(texto);
+        rbtnOpcion1.setVisible(false);
+        rbtnOpcion2.setVisible(false);
+        rbtnOpcion3.setVisible(false);
+        btnResponder.setVisible(false);
+        btnNuevoIntento.setVisible(true);
+    }
+
+    //vuelve a mostrar las opciones para responder preguntas
+    public void modoPreguntas() {
+        rbtnOpcion1.setVisible(true);
+        rbtnOpcion2.setVisible(true);
+        rbtnOpcion3.setVisible(true);
+        btnResponder.setVisible(true);
+        btnNuevoIntento.setVisible(false);
     }
 
     /**
@@ -26,9 +113,16 @@ public class VistaEjercicios extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        grupoOpciones = new javax.swing.ButtonGroup();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        txtContenido = new javax.swing.JTextField();
+        txtContenido = new javax.swing.JTextArea();
+        rbtnOpcion1 = new javax.swing.JRadioButton();
+        rbtnOpcion2 = new javax.swing.JRadioButton();
+        rbtnOpcion3 = new javax.swing.JRadioButton();
+        lblRetroalimentacion = new javax.swing.JLabel();
+        btnResponder = new javax.swing.JButton();
+        btnNuevoIntento = new javax.swing.JButton();
         lblFondoTexto = new javax.swing.JLabel();
         lblIzquierda = new javax.swing.JButton();
         btnVolverMenu = new javax.swing.JButton();
@@ -42,10 +136,32 @@ public class VistaEjercicios extends javax.swing.JFrame {
         jScrollPane1.setForeground(new java.awt.Color(0, 0, 0));
 
         txtContenido.setEditable(false);
-        txtContenido.setText("jTextField1");
+        txtContenido.setLineWrap(true);
+        txtContenido.setWrapStyleWord(true);
         jScrollPane1.setViewportView(txtContenido);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 70, 630, 360));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 70, 630, 130));
+
+        grupoOpciones.add(rbtnOpcion1);
+        rbtnOpcion1.setText("Opción 1");
+        jPanel1.add(rbtnOpcion1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 210, 630, 30));
+
+        grupoOpciones.add(rbtnOpcion2);
+        rbtnOpcion2.setText("Opción 2");
+        jPanel1.add(rbtnOpcion2, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 245, 630, 30));
+
+        grupoOpciones.add(rbtnOpcion3);
+        rbtnOpcion3.setText("Opción 3");
+        jPanel1.add(rbtnOpcion3, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 280, 630, 30));
+
+        lblRetroalimentacion.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jPanel1.add(lblRetroalimentacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 320, 630, 100));
+
+        btnResponder.setText("Responder");
+        jPanel1.add(btnResponder, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 430, 150, 40));
+
+        btnNuevoIntento.setText("Nuevo intento");
+        jPanel1.add(btnNuevoIntento, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 430, 150, 40));
 
         lblFondoTexto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Panel de pregunta.png"))); // NOI18N
         jPanel1.add(lblFondoTexto, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, -1, -1));
@@ -88,13 +204,20 @@ public class VistaEjercicios extends javax.swing.JFrame {
     }//GEN-LAST:event_btnVolverMenuActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnNuevoIntento;
+    private javax.swing.JButton btnResponder;
     private javax.swing.JButton btnVolverMenu;
+    private javax.swing.ButtonGroup grupoOpciones;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JButton lblDerecha;
     private javax.swing.JLabel lblFondoTexto;
     private javax.swing.JButton lblIzquierda;
-    private javax.swing.JTextField txtContenido;
+    private javax.swing.JLabel lblRetroalimentacion;
+    private javax.swing.JRadioButton rbtnOpcion1;
+    private javax.swing.JRadioButton rbtnOpcion2;
+    private javax.swing.JRadioButton rbtnOpcion3;
+    private javax.swing.JTextArea txtContenido;
     // End of variables declaration//GEN-END:variables
 }
