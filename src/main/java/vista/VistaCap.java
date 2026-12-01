@@ -5,6 +5,8 @@
 package vista;
 
 import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JTextField;
 
 /**
  *
@@ -33,6 +35,23 @@ public class VistaCap extends javax.swing.JFrame {
     
     public void mostrarTexto(String texto){
         txtContenido.setText(texto);
+    }
+    
+    public void habilitarBotones(boolean izquierda,boolean derecha){
+        lblIzquierda.setEnabled(izquierda);
+        lblDerecha.setEnabled(derecha);
+    }
+
+    public JButton getLblDerecha() {
+        return lblDerecha;
+    }
+
+    public JButton getLblIzquierda() {
+        return lblIzquierda;
+    }
+
+    public JTextField getTxtContenido() {
+        return txtContenido;
     }
     
     /**
@@ -105,9 +124,7 @@ public class VistaCap extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_lblVolverMenuActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
+    
     
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

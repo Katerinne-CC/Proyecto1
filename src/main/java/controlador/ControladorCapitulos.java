@@ -6,6 +6,7 @@ package controlador;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import modelo.Capitulo;
 import vista.VistaCap;
 import vista.VistaMenu;
 
@@ -15,6 +16,7 @@ import vista.VistaMenu;
  */
 public class ControladorCapitulos implements ActionListener{
     
+    private Capitulo capitulo;
     private VistaMenu vistaMenu;
     private VistaCap vistaCap;
     private int paginaActual = 0;
@@ -32,7 +34,7 @@ public class ControladorCapitulos implements ActionListener{
         
         switch (op){
             case"IZQUIERDA":
-                
+                irAIzquierda();
                 break;
                 
             case"VOLVERMENU":
@@ -40,23 +42,29 @@ public class ControladorCapitulos implements ActionListener{
                 break;
                 
             case"DERECHA":
-                
+                irADerecha();
                 break;
         }
     }
     
     public void mostrarPagina(){
-        //vistaCap.mostrarTexto()
+        vistaCap.mostrarTexto(capitulo.obtenerPagina(paginaActual).mostrarContenido());
+        vistaCap.habilitarBotones(paginaActual > 0, paginaActual < capitulo.cantidadPaginas()-1);
+        
     }
     
     public void irAIzquierda(){
         if(paginaActual > 0){
-            
+            paginaActual--;
+            mostrarPagina();
         }
     }
     
     public void irADerecha(){
-        
+        if(paginaActual < capitulo.cantidadPaginas() - 1){
+            paginaActual++;
+            mostrarPagina();
+        }
     }
     
     public void volverMenu(){

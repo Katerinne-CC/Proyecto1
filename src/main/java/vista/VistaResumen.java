@@ -4,19 +4,25 @@
  */
 package vista;
 
+import controlador.ControladorMenu;
+import java.awt.event.ActionListener;
+
 /**
  *
  * @author kathe
  */
 public class VistaResumen extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VistaResumen.class.getName());
 
     /**
      * Creates new form VistaResumen
      */
     public VistaResumen() {
         initComponents();
+    }
+    
+    public void addButtonListener(ActionListener listener) {
+        lblVolverMenu.setActionCommand("VOLVERMENU");
+        lblVolverMenu.addActionListener(listener);
     }
 
     /**
@@ -28,47 +34,85 @@ public class VistaResumen extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        lblTitulo = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtContenido = new javax.swing.JTextArea();
+        lblTitulo1 = new javax.swing.JLabel();
+        lblFondoCreditos = new javax.swing.JLabel();
+        lblVolverMenu = new javax.swing.JButton();
+        lblFondo = new javax.swing.JLabel();
+
+        lblTitulo.setFont(new java.awt.Font("Leelawadee UI", 1, 24)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(0, 0, 0));
+        lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/03_creditos.png"))); // NOI18N
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jScrollPane1.setBackground(new java.awt.Color(251, 241, 203));
+        jScrollPane1.setForeground(new java.awt.Color(251, 241, 203));
+
+        txtContenido.setBackground(new java.awt.Color(251, 241, 203));
+        txtContenido.setColumns(20);
+        txtContenido.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
+        txtContenido.setRows(5);
+        txtContenido.setText("wsd");
+        jScrollPane1.setViewportView(txtContenido);
+
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 90, 350, 370));
+
+        lblTitulo1.setFont(new java.awt.Font("Leelawadee UI", 1, 24)); // NOI18N
+        lblTitulo1.setForeground(new java.awt.Color(0, 0, 0));
+        lblTitulo1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/01_resumen.png"))); // NOI18N
+        jPanel1.add(lblTitulo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 30, 180, 60));
+
+        lblFondoCreditos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/FondoResumen.png"))); // NOI18N
+        jPanel1.add(lblFondoCreditos, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 50, -1, -1));
+
+        lblVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/03_volver_al_menu.png"))); // NOI18N
+        lblVolverMenu.setBorderPainted(false);
+        lblVolverMenu.setContentAreaFilled(false);
+        lblVolverMenu.addActionListener(this::lblVolverMenuActionPerformed);
+        jPanel1.add(lblVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 530, -1, 60));
+
+        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Fondo 2.png"))); // NOI18N
+        jPanel1.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void lblVolverMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_lblVolverMenuActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_lblVolverMenuActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VistaResumen().setVisible(true));
-    }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblFondo;
+    private javax.swing.JLabel lblFondoCreditos;
+    private javax.swing.JLabel lblTitulo;
+    private javax.swing.JLabel lblTitulo1;
+    private javax.swing.JButton lblVolverMenu;
+    private javax.swing.JTextArea txtContenido;
     // End of variables declaration//GEN-END:variables
+
+    
 }

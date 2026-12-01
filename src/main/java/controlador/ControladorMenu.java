@@ -8,6 +8,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import vista.VistaCap;
 import vista.VistaMenu;
+import vista.VistaResumen;
 
 /**
  *
@@ -30,7 +31,7 @@ public class ControladorMenu implements ActionListener{
                     abrirCapitulos();
                     break;
             case"RESUMEN":
-                
+                abrirResumen();
                 break;
             case"EJERCICIOS":
                     
@@ -60,7 +61,14 @@ public class ControladorMenu implements ActionListener{
     }
     
     public void abrirResumen(){
-        
+         VistaResumen vistaResumen = new VistaResumen();
+
+    ControladorResumen controladorResumen = new ControladorResumen(vistaMenu, vistaResumen);
+
+    vistaMenu.setVisible(false);
+
+    vistaResumen.setLocationRelativeTo(null);
+    vistaResumen.setVisible(true);
     }
     
     public void abrirEjercicios(){

@@ -41,8 +41,12 @@ public class Capitulo {
         
     }
     
-    public int cantidadCapitulos(){
+    public int cantidadPaginas(){
         return pagina.size();
+    }
+    
+    public Pagina obtenerPagina(int numero){
+        return pagina.get(numero);
     }
     
     public Preguntas obtenerPregunta(int numero){

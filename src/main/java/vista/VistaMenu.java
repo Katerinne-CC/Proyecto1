@@ -40,9 +40,9 @@ public class VistaMenu extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
         lblTitulo = new javax.swing.JLabel();
+        lblTitulo1 = new javax.swing.JLabel();
+        lblNombre2 = new javax.swing.JLabel();
         btnCapitulos = new javax.swing.JButton();
         btnResumen = new javax.swing.JButton();
         btnEjercicios = new javax.swing.JButton();
@@ -55,19 +55,20 @@ public class VistaMenu extends javax.swing.JFrame {
 
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jTextArea1.setEditable(false);
-        jTextArea1.setBackground(new java.awt.Color(251, 240, 204));
-        jTextArea1.setColumns(20);
-        jTextArea1.setForeground(new java.awt.Color(0, 0, 0));
-        jTextArea1.setRows(5);
-        jTextArea1.setText("nadkjawkndkjawndkjawkjdawdav");
-        jTextArea1.setVerifyInputWhenFocusTarget(false);
-        jScrollPane1.setViewportView(jTextArea1);
-
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 200, 250, 240));
-
         lblTitulo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Logo2.png"))); // NOI18N
         jPanel1.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 20, -1, -1));
+
+        lblTitulo1.setBackground(new java.awt.Color(102, 153, 0));
+        lblTitulo1.setFont(new java.awt.Font("Leelawadee UI", 1, 20)); // NOI18N
+        lblTitulo1.setForeground(new java.awt.Color(102, 51, 0));
+        lblTitulo1.setText("Proposito:");
+        jPanel1.add(lblTitulo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 190, -1, -1));
+
+        lblNombre2.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
+        lblNombre2.setForeground(new java.awt.Color(204, 102, 0));
+        lblNombre2.setText("Katerinne Campos Campos");
+        lblNombre2.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jPanel1.add(lblNombre2, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 220, 230, 30));
 
         btnCapitulos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/02_capitulos.png"))); // NOI18N
         btnCapitulos.setBorderPainted(false);
@@ -147,10 +148,10 @@ public class VistaMenu extends javax.swing.JFrame {
     private javax.swing.JButton btnResumen;
     private javax.swing.JButton btnSalir;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel lblFondo;
+    private javax.swing.JLabel lblNombre2;
     private javax.swing.JLabel lblProposito;
     private javax.swing.JLabel lblTitulo;
+    private javax.swing.JLabel lblTitulo1;
     // End of variables declaration//GEN-END:variables
 }

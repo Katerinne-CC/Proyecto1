@@ -7,6 +7,7 @@ vista\VistaMenu.class
 modelo\Capitulo.class
 modelo\Pagina.class
 modelo\CapituloTeoria.class
+controlador\ControladorResumen.class
 modelo\CapituloEjercicios.class
 vista\VistaCap.class
 modelo\Preguntas.class

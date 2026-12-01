@@ -28,21 +28,66 @@ public class VistaEjercicios extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txtContenido = new javax.swing.JTextField();
+        lblFondoTexto = new javax.swing.JLabel();
+        lblIzquierda = new javax.swing.JButton();
+        btnVolverMenu = new javax.swing.JButton();
+        lblDerecha = new javax.swing.JButton();
+        jLabel1 = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jScrollPane1.setForeground(new java.awt.Color(0, 0, 0));
+
+        txtContenido.setEditable(false);
+        txtContenido.setText("jTextField1");
+        jScrollPane1.setViewportView(txtContenido);
+
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 70, 630, 360));
+
+        lblFondoTexto.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Panel de pregunta.png"))); // NOI18N
+        jPanel1.add(lblFondoTexto, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, -1, -1));
+
+        lblIzquierda.setIcon(new javax.swing.ImageIcon(getClass().getResource("/01_flecha_izquierda.png"))); // NOI18N
+        lblIzquierda.setBorderPainted(false);
+        lblIzquierda.setContentAreaFilled(false);
+        jPanel1.add(lblIzquierda, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 530, -1, -1));
+
+        btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/03_volver_al_menu.png"))); // NOI18N
+        btnVolverMenu.setBorderPainted(false);
+        btnVolverMenu.setContentAreaFilled(false);
+        btnVolverMenu.addActionListener(this::btnVolverMenuActionPerformed);
+        jPanel1.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 530, -1, -1));
+
+        lblDerecha.setIcon(new javax.swing.ImageIcon(getClass().getResource("/02_flecha_derecha.png"))); // NOI18N
+        lblDerecha.setBorderPainted(false);
+        lblDerecha.setContentAreaFilled(false);
+        jPanel1.add(lblDerecha, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 530, -1, -1));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Fondo 1.png"))); // NOI18N
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnVolverMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverMenuActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnVolverMenuActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +115,13 @@ public class VistaEjercicios extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnVolverMenu;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JButton lblDerecha;
+    private javax.swing.JLabel lblFondoTexto;
+    private javax.swing.JButton lblIzquierda;
+    private javax.swing.JTextField txtContenido;
     // End of variables declaration//GEN-END:variables
 }

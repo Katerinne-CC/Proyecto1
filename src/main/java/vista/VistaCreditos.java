@@ -10,14 +10,15 @@ package vista;
  */
 public class VistaCreditos extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VistaCreditos.class.getName());
-
+    
     /**
      * Creates new form vistaCreditos
      */
     public VistaCreditos() {
         initComponents();
     }
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -29,11 +30,93 @@ public class VistaCreditos extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        btnVolverMenu = new javax.swing.JButton();
+        lblTitulo1 = new javax.swing.JLabel();
+        lblNombre1 = new javax.swing.JLabel();
+        lblNombre2 = new javax.swing.JLabel();
+        lblNombre3 = new javax.swing.JLabel();
+        lblNombre4 = new javax.swing.JLabel();
+        lblTitulo2 = new javax.swing.JLabel();
+        lblTitulo3 = new javax.swing.JLabel();
+        lblNombre5 = new javax.swing.JLabel();
+        lblNombre6 = new javax.swing.JLabel();
+        lblCreditos = new javax.swing.JLabel();
+        lblFondoCreditos = new javax.swing.JLabel();
+        lblLogo = new javax.swing.JLabel();
         lblFondoC = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/03_volver_al_menu.png"))); // NOI18N
+        btnVolverMenu.setBorderPainted(false);
+        btnVolverMenu.setContentAreaFilled(false);
+        btnVolverMenu.addActionListener(this::btnVolverMenuActionPerformed);
+        jPanel1.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 530, -1, 60));
+
+        lblTitulo1.setBackground(new java.awt.Color(102, 153, 0));
+        lblTitulo1.setFont(new java.awt.Font("Leelawadee UI", 1, 20)); // NOI18N
+        lblTitulo1.setForeground(new java.awt.Color(102, 51, 0));
+        lblTitulo1.setText("Programacion:");
+        jPanel1.add(lblTitulo1, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 190, -1, -1));
+
+        lblNombre1.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
+        lblNombre1.setForeground(new java.awt.Color(204, 102, 0));
+        lblNombre1.setText("Gemini");
+        jPanel1.add(lblNombre1, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 460, 60, 30));
+
+        lblNombre2.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
+        lblNombre2.setForeground(new java.awt.Color(204, 102, 0));
+        lblNombre2.setText("Katerinne Campos Campos");
+        lblNombre2.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jPanel1.add(lblNombre2, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 220, 230, 30));
+
+        lblNombre3.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
+        lblNombre3.setForeground(new java.awt.Color(204, 102, 0));
+        lblNombre3.setText("Mariela Sanchez Soto");
+        lblNombre3.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jPanel1.add(lblNombre3, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 250, 200, 30));
+
+        lblNombre4.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
+        lblNombre4.setForeground(new java.awt.Color(204, 102, 0));
+        lblNombre4.setText("Yuliana Villarroel Mora");
+        lblNombre4.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jPanel1.add(lblNombre4, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 280, 200, 30));
+
+        lblTitulo2.setBackground(new java.awt.Color(102, 153, 0));
+        lblTitulo2.setFont(new java.awt.Font("Leelawadee UI", 1, 20)); // NOI18N
+        lblTitulo2.setForeground(new java.awt.Color(102, 51, 0));
+        lblTitulo2.setText("Arte del fondo:");
+        jPanel1.add(lblTitulo2, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 340, -1, -1));
+
+        lblTitulo3.setBackground(new java.awt.Color(102, 153, 0));
+        lblTitulo3.setFont(new java.awt.Font("Leelawadee UI", 1, 20)); // NOI18N
+        lblTitulo3.setForeground(new java.awt.Color(102, 51, 0));
+        lblTitulo3.setText("Diseño de botones:");
+        jPanel1.add(lblTitulo3, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 420, -1, -1));
+
+        lblNombre5.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
+        lblNombre5.setForeground(new java.awt.Color(204, 102, 0));
+        lblNombre5.setText("pikisuperstar ");
+        lblNombre5.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        jPanel1.add(lblNombre5, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 370, -1, 30));
+
+        lblNombre6.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
+        lblNombre6.setForeground(new java.awt.Color(204, 102, 0));
+        lblNombre6.setText("ChatGPT");
+        jPanel1.add(lblNombre6, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 440, 80, 30));
+
+        lblCreditos.setFont(new java.awt.Font("Leelawadee UI", 1, 24)); // NOI18N
+        lblCreditos.setForeground(new java.awt.Color(0, 0, 0));
+        lblCreditos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/03_creditos.png"))); // NOI18N
+        jPanel1.add(lblCreditos, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 130, 220, 60));
+
+        lblFondoCreditos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/creditos.png"))); // NOI18N
+        jPanel1.add(lblFondoCreditos, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 140, -1, -1));
+
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Logo2.png"))); // NOI18N
+        jPanel1.add(lblLogo, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 0, -1, -1));
 
         lblFondoC.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Fondo 2.png"))); // NOI18N
         jPanel1.add(lblFondoC, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
@@ -52,33 +135,26 @@ public class VistaCreditos extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
+    private void btnVolverMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVolverMenuActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnVolverMenuActionPerformed
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VistaCreditos().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnVolverMenu;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblCreditos;
     private javax.swing.JLabel lblFondoC;
+    private javax.swing.JLabel lblFondoCreditos;
+    private javax.swing.JLabel lblLogo;
+    private javax.swing.JLabel lblNombre1;
+    private javax.swing.JLabel lblNombre2;
+    private javax.swing.JLabel lblNombre3;
+    private javax.swing.JLabel lblNombre4;
+    private javax.swing.JLabel lblNombre5;
+    private javax.swing.JLabel lblNombre6;
+    private javax.swing.JLabel lblTitulo1;
+    private javax.swing.JLabel lblTitulo2;
+    private javax.swing.JLabel lblTitulo3;
     // End of variables declaration//GEN-END:variables
 }
