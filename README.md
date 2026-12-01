@@ -24,7 +24,7 @@ Estudiantes de colegio que se inician en la programación.
 
 ## Requisitos
 
-- **JDK 25** (versión indicada en `maven.compiler.release` del `pom.xml`)
+- **JDK 25** (versión indicada en `maven.compiler.release` de `LibroInteractivo/pom.xml`)
 - **Apache Maven** (incluido en NetBeans)
 - **Apache NetBeans** (recomendado)
 - Conexión a internet la primera vez, para que Maven descargue la dependencia `AbsoluteLayout` de NetBeans
@@ -33,15 +33,16 @@ Estudiantes de colegio que se inician en la programación.
 
 ### Con NetBeans
 1. Clonar o descargar el repositorio.
-2. En NetBeans: **File → Open Project** y seleccionar la carpeta `Proyecto1`.
+2. En NetBeans: **File → Open Project** y seleccionar la carpeta `LibroInteractivo` (dentro del repositorio).
 3. Clic derecho sobre el proyecto → **Clean and Build**.
 4. Clic en **Run** (▶). La clase principal es `main.Principal`.
 
 ### Desde la terminal
 ```bash
+cd LibroInteractivo
 mvn clean compile exec:java
 ```
-La clase principal está configurada en la propiedad `exec.mainClass` del `pom.xml`.
+La clase principal está configurada en la propiedad `exec.mainClass` de `LibroInteractivo/pom.xml`.
 
 ## Funciones disponibles
 
@@ -60,34 +61,36 @@ La clase principal está configurada en la propiedad `exec.mainClass` del `pom.x
 ## Estructura general
 
 ```
-Proyecto1/
-├── pom.xml
+Proyecto1/                                  Raíz del repositorio
 ├── README.md
-├── docs/                          Documentación de la entrega
-└── src/main/
-    ├── java/
-    │   ├── main/
-    │   │   └── Principal.java              Clase principal (inicia el menú)
-    │   ├── modelo/
-    │   │   ├── Pagina.java                 Clase abstracta: título, número y contenido
-    │   │   ├── CapituloTeoria.java         Página de teoría (hereda de Pagina)
-    │   │   ├── CapituloEjemplo.java        Página de ejemplo con código (hereda de Pagina)
-    │   │   ├── Preguntas.java              Pregunta, opciones y explicación
-    │   │   ├── Evaluable.java              Interfaz para evaluar respuestas y calcular resultados
-    │   │   └── Capitulo.java               Páginas, preguntas, respuestas, intentos y tiempos
-    │   ├── vista/
-    │   │   ├── VistaMenu.java
-    │   │   ├── VistaCap.java
-    │   │   ├── VistaEjercicios.java
-    │   │   ├── VistaResumen.java
-    │   │   └── VistaCreditos.java
-    │   └── controlador/
-    │       ├── ControladorMenu.java
-    │       ├── ControladorCapitulos.java
-    │       ├── ControladorEjercicios.java
-    │       ├── ControladorResumen.java
-    │       └── ControladorCreditos.java
-    └── resources/                  Imágenes (fondos, botones, logo y paneles)
+├── .gitignore                              Excluye la carpeta target/ (archivos compilados)
+├── docs/                                   Documentación de la entrega
+└── LibroInteractivo/                       Proyecto Maven
+    ├── pom.xml
+    └── src/main/
+        ├── java/
+        │   ├── main/
+        │   │   └── Principal.java              Clase principal (inicia el menú)
+        │   ├── modelo/
+        │   │   ├── Pagina.java                 Clase abstracta: título, número y contenido
+        │   │   ├── CapituloTeoria.java         Página de teoría (hereda de Pagina)
+        │   │   ├── CapituloEjemplo.java        Página de ejemplo con código (hereda de Pagina)
+        │   │   ├── Preguntas.java              Pregunta, opciones y explicación
+        │   │   ├── Evaluable.java              Interfaz para evaluar respuestas y calcular resultados
+        │   │   └── Capitulo.java               Páginas, preguntas, respuestas, intentos y tiempos
+        │   ├── vista/
+        │   │   ├── VistaMenu.java
+        │   │   ├── VistaCap.java
+        │   │   ├── VistaEjercicios.java
+        │   │   ├── VistaResumen.java
+        │   │   └── VistaCreditos.java
+        │   └── controlador/
+        │       ├── ControladorMenu.java
+        │       ├── ControladorCapitulos.java
+        │       ├── ControladorEjercicios.java
+        │       ├── ControladorResumen.java
+        │       └── ControladorCreditos.java
+        └── resources/                  Imágenes (fondos, botones, logo y paneles)
 ```
 
 ### Conceptos aplicados
