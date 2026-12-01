@@ -68,7 +68,7 @@ public class ControladorMenu implements ActionListener{
     public void abrirResumen(){
          VistaResumen vistaResumen = new VistaResumen();
 
-    ControladorResumen controladorResumen = new ControladorResumen(vistaMenu, vistaResumen);
+    ControladorResumen controladorResumen = new ControladorResumen(capituloEjercicios, vistaMenu, vistaResumen);
 
     vistaMenu.setVisible(false);
 

@@ -216,4 +216,59 @@ public class Capitulo {
         return texto;
     }
 
+    //cuenta los aciertos de un intento ya guardado en la matriz historial
+    public int contarAciertosIntento(int intento) {
+        int aciertos = 0;
+        for (int j = 0; j < historial[intento].length; j++) {
+            if (historial[intento][j] == respuestasCorrectas[j]) {
+                aciertos++;
+            }
+        }
+        return aciertos;
+    }
+
+    //texto con los resultados de todos los intentos terminados
+    public String obtenerResumenResultados() {
+        String texto = "Resultados\n\n";
+        int total = respuestasCorrectas.length;
+
+        if (intentos == 0) {
+            texto += "Aún no has terminado ningún intento.\n"
+                    + "Ve a Ejercicios y responde las 15 preguntas para ver tus resultados aquí.\n";
+        } else {
+            texto += "Intentos realizados: " + intentos + " de 3\n\n";
+
+            int mejorIntento = 0;
+            int mejoresAciertos = -1;
+
+            //recorre cada fila (intento) de la matriz historial
+            for (int i = 0; i < intentos; i++) {
+                int aciertos = contarAciertosIntento(i);
+                int errores = total - aciertos;
+                double porcentaje = aciertos * 100.0 / total;
+
+                texto += "Intento " + (i + 1) + ":\n"
+                        + "  Aciertos: " + aciertos + "\n"
+                        + "  Errores: " + errores + "\n"
+                        + "  Porcentaje: " + String.format("%.2f", porcentaje) + "%\n\n";
+
+                if (aciertos > mejoresAciertos) {
+                    mejoresAciertos = aciertos;
+                    mejorIntento = i;
+                }
+            }
+
+            texto += "Mejor intento: Intento " + (mejorIntento + 1)
+                    + " (" + String.format("%.2f", mejoresAciertos * 100.0 / total) + "%)\n";
+        }
+
+        //intento a medias: tiene respuestas pero no esta completo
+        int respondidas = contarRespondidas();
+        if (respondidas > 0 && respondidas < total) {
+            texto += "\nPreguntas respondidas en el intento actual: " + respondidas + " de " + total + "\n";
+        }
+
+        return texto;
+    }
+
 }

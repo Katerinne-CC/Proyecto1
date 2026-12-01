@@ -24,6 +24,12 @@ public class VistaResumen extends javax.swing.JFrame {
         lblVolverMenu.addActionListener(listener);
     }
 
+    public void mostrarTexto(String texto) {
+        txtContenido.setText(texto);
+        //deja el texto desplazado al inicio
+        txtContenido.setCaretPosition(0);
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -55,9 +61,11 @@ public class VistaResumen extends javax.swing.JFrame {
 
         txtContenido.setBackground(new java.awt.Color(251, 241, 203));
         txtContenido.setColumns(20);
+        txtContenido.setEditable(false);
         txtContenido.setFont(new java.awt.Font("Leelawadee UI", 1, 18)); // NOI18N
+        txtContenido.setLineWrap(true);
         txtContenido.setRows(5);
-        txtContenido.setText("wsd");
+        txtContenido.setWrapStyleWord(true);
         jScrollPane1.setViewportView(txtContenido);
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 90, 350, 370));
