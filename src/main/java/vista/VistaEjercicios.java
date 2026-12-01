@@ -80,6 +80,10 @@ public class VistaEjercicios extends javax.swing.JFrame {
         lblRetroalimentacion.setText("<html>" + texto + "</html>");
     }
 
+    public void mostrarTiempo(String tiempo) {
+        lblTiempo.setText("Tiempo: " + tiempo);
+    }
+
     public void habilitarBotones(boolean izquierda, boolean derecha) {
         lblIzquierda.setEnabled(izquierda);
         lblDerecha.setEnabled(derecha);
@@ -117,6 +121,7 @@ public class VistaEjercicios extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtContenido = new javax.swing.JTextArea();
+        lblTiempo = new javax.swing.JLabel();
         rbtnOpcion1 = new javax.swing.JRadioButton();
         rbtnOpcion2 = new javax.swing.JRadioButton();
         rbtnOpcion3 = new javax.swing.JRadioButton();
@@ -140,7 +145,11 @@ public class VistaEjercicios extends javax.swing.JFrame {
         txtContenido.setWrapStyleWord(true);
         jScrollPane1.setViewportView(txtContenido);
 
-        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 70, 630, 130));
+        jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 100, 630, 105));
+
+        lblTiempo.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblTiempo.setText("Tiempo: 00:00");
+        jPanel1.add(lblTiempo, new org.netbeans.lib.awtextra.AbsoluteConstraints(620, 72, 150, 25));
 
         grupoOpciones.add(rbtnOpcion1);
         rbtnOpcion1.setText("Opción 1");
@@ -215,6 +224,7 @@ public class VistaEjercicios extends javax.swing.JFrame {
     private javax.swing.JLabel lblFondoTexto;
     private javax.swing.JButton lblIzquierda;
     private javax.swing.JLabel lblRetroalimentacion;
+    private javax.swing.JLabel lblTiempo;
     private javax.swing.JRadioButton rbtnOpcion1;
     private javax.swing.JRadioButton rbtnOpcion2;
     private javax.swing.JRadioButton rbtnOpcion3;

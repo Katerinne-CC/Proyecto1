@@ -17,6 +17,8 @@ public class Capitulo implements Evaluable {
     private Preguntas[][] preguntas = new Preguntas[1][15];
     private int intentos = 0;
     private int[] respuestasActuales = new int[15]; //respuestas del intento en curso (-1 = sin responder)
+    private int[] tiempos = new int[3]; //segundos que duro cada intento terminado
+    private int segundosActuales = 0; //segundos que lleva el intento en curso
 
     public Capitulo() {
         pagina.add(new CapituloTeoria("Capítulo 1: La programación y sus lenguajes", 1,"La programación es el proceso de diseñar, escribir, probar y mantener instrucciones ordenadas para que una computadora u otro dispositivo ejecute tareas específicas y resuelva problemas.\n" +
@@ -193,6 +195,8 @@ public class Capitulo implements Evaluable {
     //guarda el intento terminado en el historial
     public void terminarIntento() {
         registrarRespuesta(respuestasActuales);
+        //registrarRespuesta ya sumo 1 a intentos, por eso se usa intentos - 1
+        tiempos[intentos - 1] = segundosActuales;
     }
 
     //empieza un intento nuevo, si todavía quedan intentos
@@ -201,6 +205,27 @@ public class Capitulo implements Evaluable {
             throw new IllegalStateException("Ya se hicieron los tres intentos.");
         }
         limpiarRespuestas();
+        segundosActuales = 0;
+    }
+
+    //lo llama el cronometro cada segundo
+    public void sumarSegundo() {
+        segundosActuales++;
+    }
+
+    public int getSegundosActuales() {
+        return segundosActuales;
+    }
+
+    public int obtenerTiempoIntento(int intento) {
+        return tiempos[intento];
+    }
+
+    //convierte segundos a formato mm:ss, por ejemplo 135 -> "02:15"
+    public String formatearTiempo(int segundos) {
+        int minutos = segundos / 60;
+        int resto = segundos % 60;
+        return String.format("%02d:%02d", minutos, resto);
     }
 
     public int cantidadPaginas(){
@@ -287,7 +312,8 @@ public class Capitulo implements Evaluable {
                 texto += "Intento " + (i + 1) + ":\n"
                         + "  Aciertos: " + aciertos + "\n"
                         + "  Errores: " + errores + "\n"
-                        + "  Porcentaje: " + String.format("%.2f", porcentaje) + "%\n\n";
+                        + "  Porcentaje: " + String.format("%.2f", porcentaje) + "%\n"
+                        + "  Tiempo: " + formatearTiempo(tiempos[i]) + "\n\n";
 
                 if (aciertos > mejoresAciertos) {
                     mejoresAciertos = aciertos;
