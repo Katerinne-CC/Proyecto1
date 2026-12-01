@@ -6,7 +6,7 @@ package vista;
 
 import java.awt.event.ActionListener;
 import javax.swing.JButton;
-import javax.swing.JTextField;
+import javax.swing.JTextArea;
 
 /**
  *
@@ -50,7 +50,7 @@ public class VistaCap extends javax.swing.JFrame {
         return lblIzquierda;
     }
 
-    public JTextField getTxtContenido() {
+    public JTextArea getTxtContenido() {
         return txtContenido;
     }
     
@@ -65,7 +65,7 @@ public class VistaCap extends javax.swing.JFrame {
 
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        txtContenido = new javax.swing.JTextField();
+        txtContenido = new javax.swing.JTextArea();
         lblVolverMenu = new javax.swing.JButton();
         lblDerecha = new javax.swing.JButton();
         lblIzquierda = new javax.swing.JButton();
@@ -79,7 +79,8 @@ public class VistaCap extends javax.swing.JFrame {
         jScrollPane1.setForeground(new java.awt.Color(0, 0, 0));
 
         txtContenido.setEditable(false);
-        txtContenido.setText("jTextField1");
+        txtContenido.setLineWrap(true);
+        txtContenido.setWrapStyleWord(true);
         jScrollPane1.setViewportView(txtContenido);
 
         jPanel1.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 70, 630, 360));
@@ -135,6 +136,6 @@ public class VistaCap extends javax.swing.JFrame {
     private javax.swing.JLabel lblFondoTexto;
     private javax.swing.JButton lblIzquierda;
     private javax.swing.JButton lblVolverMenu;
-    private javax.swing.JTextField txtContenido;
+    private javax.swing.JTextArea txtContenido;
     // End of variables declaration//GEN-END:variables
 }

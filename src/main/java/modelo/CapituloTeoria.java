@@ -16,7 +16,8 @@ public class CapituloTeoria extends Pagina{
 
     @Override
     public String mostrarContenido() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        //muestra el titulo, una linea en blanco y el texto de la pagina
+        return getTitulo() + "\n\n" + getContenido();
     }
     
 }

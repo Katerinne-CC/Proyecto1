@@ -24,8 +24,12 @@ public class ControladorCapitulos implements ActionListener{
     public ControladorCapitulos(VistaMenu vistaMenu, VistaCap vistaCap) {
         this.vistaMenu = vistaMenu;
         this.vistaCap = vistaCap;
-        
+        this.capitulo = new Capitulo();
+
         vistaCap.addButtonListener(this);
+
+        //muestra la primera pagina al abrir la ventana
+        mostrarPagina();
     }
     
     @Override
